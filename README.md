@@ -11,6 +11,14 @@
    npm run dev
    ```
 
+## Deploy ke GitHub Pages
+
+1. Buka **Settings → Pages** di repositori. Pada **Build and deployment**, pilih **GitHub Actions** sebagai sumber.
+2. Buka **Settings → Secrets and variables → Actions → Variables**. Tambahkan **Repository variables** dari konfigurasi web Firebase, dengan nama yang sama seperti di `.env.example`. Workflow memerlukan `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, dan `VITE_FIREBASE_APP_ID`. Tambahkan `VITE_FIREBASE_MEASUREMENT_ID` untuk Analytics.
+3. Untuk login Google, daftarkan host situs di **Firebase Authentication → Settings → Authorized domains**. Untuk URL `https://USERNAME.github.io/REPO/`, masukkan `USERNAME.github.io`.
+4. Publikasikan isi `firestore.rules` terbaru di Firebase Console. GitHub Pages menyajikan hasil build Vite, sementara Firebase menangani login dan data.
+5. Unggah `.github/workflows/deploy-pages.yml` ke cabang `main`. Workflow **Deploy to GitHub Pages** berjalan setiap kali ada push ke `main`. Kamu juga bisa menjalankannya lewat **Actions → Deploy to GitHub Pages → Run workflow**. URL situs muncul pada hasil job **deploy**.
+
 ## Cara pakai
 - Satu orang mendaftar dan membuat keluarga, lalu membagikan **kode keluarga** (6 karakter).
 - Anggota lain mendaftar dan memilih "Gabung dengan kode".
