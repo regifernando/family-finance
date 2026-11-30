@@ -14,7 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: read
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -23,8 +22,6 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
       - name: Build the site
@@ -44,7 +41,7 @@ jobs:
           : "${VITE_FIREBASE_APP_ID:?Set VITE_FIREBASE_APP_ID in repository Actions variables}"
           npm run build -- --base=./
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -60,4 +57,4 @@ jobs:
     steps:
       - name: Publish to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
